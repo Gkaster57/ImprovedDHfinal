@@ -1,0 +1,85 @@
+{
+  "_about": "Sources shown at the bottom of each slide. The list is in slide order: entry 1 is slide 1, and so on. Each entry's 'slide' field is only a label to help keep them lined up; the slide wording itself lives in the KnightLab StoryMap. A source with no 'url' is shown as plain text (for example, a personal conversation).",
+  "slides": [
+    {
+      "slide": "The Cultural Influences of Wes Anderson",
+      "sources": [
+        { "publisher": "Biography.com", "title": "Wes Anderson", "date": "updated 2019", "url": "https://www.biography.com/movies-tv/wes-anderson" }
+      ]
+    },
+    {
+      "slide": "Bottle Rocket - Dallas, Texas",
+      "sources": [
+        { "publisher": "D Magazine", "title": "Bottle Rocket: the greatest movie ever shot in Dallas", "date": "February 2016", "url": "https://www.dmagazine.com/publications/d-magazine/2016/february/bottle-rocket-greatest-movie-ever-shot-in-dallas" }
+      ]
+    },
+    {
+      "slide": "Rushmore - Houston, Texas",
+      "sources": [
+        { "publisher": "The A.V. Club", "title": "Houston: The Rushmore School", "date": "June 11, 2012", "url": "https://www.avclub.com/houston-the-rushmore-school-1798163299" }
+      ]
+    },
+    {
+      "slide": "The Royal Tenenbaums - New York City",
+      "sources": [
+        { "publisher": "The A.V. Club", "title": "New York: The Royal Tenenbaums house", "date": "July 18, 2011", "url": "https://www.avclub.com/new-york-the-royal-tenenbaums-house-1798163254" }
+      ]
+    },
+    {
+      "slide": "The Life Aquatic with Steve Zissou - New York City",
+      "sources": [
+        { "publisher": "Personal communication", "title": "Conversation with staff at the Wes Anderson exhibition, Paris, France" }
+      ]
+    },
+    {
+      "slide": "The Darjeeling Limited - Rajasthan, India",
+      "sources": [
+        { "publisher": "Biography.com", "title": "Wes Anderson", "date": "updated 2019", "url": "https://www.biography.com/movies-tv/wes-anderson" },
+        { "publisher": "National Geographic", "title": "Darjeeling Journeys", "date": "October 15, 2007", "url": "https://www.nationalgeographic.com/travel/article/darjeeling_journeys" }
+      ]
+    },
+    {
+      "slide": "Fantastic Mr. Fox - Great Missenden, England",
+      "sources": [
+        { "publisher": "Roald Dahl Museum", "title": "From Sketch to Screen: Fantastic Mr Fox Through the Years", "url": "https://www.roalddahlmuseum.org/article/from-sketch-to-screen-fantastic-mr-fox/" },
+        { "publisher": "Netflix Tudum", "title": "Inside the Delectable World of ‘The Wonderful Story of Henry Sugar’", "date": "October 3, 2023", "url": "https://www.netflix.com/tudum/articles/the-wonderful-story-of-henry-sugar-wes-anderson-style" }
+      ]
+    },
+    {
+      "slide": "Moonrise Kingdom - Naushon Island, Massachusetts",
+      "sources": [
+        { "publisher": "Boston.com", "title": "Wes Anderson talks ‘Moonrise Kingdom,’ filming in Rhode Island", "date": "June 6, 2012", "url": "https://www.boston.com/uncategorized/noprimarytagmatch/2012/06/06/wes-anderson-talks-moonrise-kingdom-filming-in-rhode-island/" }
+      ]
+    },
+    {
+      "slide": "The Grand Budapest Hotel - Görlitz, Germany",
+      "sources": [
+        { "publisher": "National Geographic", "title": "Oscar-Winning Art Director on Creating the Grand Budapest Hotel", "date": "February 24, 2015", "url": "https://www.nationalgeographic.com/travel/article/150223-oscars-grand-budapest-hotel-europe-culture" }
+      ]
+    },
+    {
+      "slide": "Isle of Dogs - Tokyo, Japan",
+      "sources": [
+        { "publisher": "Dezeen", "title": "Wes Anderson’s Isle of Dogs film sets influenced by metabolist architecture", "date": "March 28, 2018", "url": "https://www.dezeen.com/2018/03/28/wes-anderson-isle-of-dogs-sets-metabolist-architecture-paul-harrod-interview/" }
+      ]
+    },
+    {
+      "slide": "The French Dispatch - Angoulême, France",
+      "sources": [
+        { "publisher": "GamesRadar+", "title": "How the world of Wes Anderson’s The French Dispatch was created", "date": "September 15, 2021", "url": "https://www.gamesradar.com/the-french-dispatch-production-design-wes-anderson-exclusive" }
+      ]
+    },
+    {
+      "slide": "Asteroid City - Chinchón, Spain",
+      "sources": [
+        { "publisher": "Focus Features", "title": "An Inside Look at Building the Town of Asteroid City", "url": "https://www.focusfeatures.com/article/interview_adam-stockhausen_asteroid-city" }
+      ]
+    },
+    {
+      "slide": "The Phoenician Scheme - Villa Farnesina, Italy",
+      "sources": [
+        { "publisher": "Focus Features", "title": "The Grand Design Adventure That Created Wes Anderson’s The Phoenician Scheme", "url": "https://www.focusfeatures.com/article/interview_adam-stockhausen-the-phoenician-scheme" }
+      ]
+    }
+  ]
+}

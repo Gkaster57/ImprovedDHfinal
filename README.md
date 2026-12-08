@@ -25,6 +25,9 @@ that inspired Wes Anderson's films, from *Bottle Rocket* in Dallas to *The Phoen
   bar, keyboard shortcuts (← →, Home, End) and shareable links to individual slides (`#slide-4`).
 - **Appearance:** a Wes Anderson–inspired pastel palette, Futura-style headings, a symmetrical
   layout, and a mobile-friendly design.
+- **Sources:** each slide shows the source(s) behind it in a small note beneath the text. Links
+  open in a new tab so you keep your place. The sources are kept in `data/sources.json`, separate
+  from the StoryMap's wording.
 - **Content:** the story is loaded directly from the published KnightLab StoryMap, with a backup
   copy in `data/published.json`. The site's design did not change any wording; later fact-check
   corrections were made in KnightLab at my request (see the [AI usage log](AI_USAGE_LOG.md)).
@@ -37,6 +40,7 @@ that inspired Wes Anderson's films, from *Bottle Rocket* in Dallas to *The Phoen
 | `css/style.css` | Visual design |
 | `js/app.js` | Navigation features |
 | `data/published.json` | Backup copy of the published StoryMap data |
+| `data/sources.json` | The source(s) shown on each slide, in slide order |
 | `AI_USAGE_LOG.md` | Record of AI (Claude Code) assistance |
 
 ### Viewing the site

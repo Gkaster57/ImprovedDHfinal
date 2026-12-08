@@ -356,6 +356,83 @@ kbd {
   color: var(--ink) !important;
 }
 
+/* Sources beneath each slide's text: a small "card" set off by the same
+   mustard double rule used under the headlines. */
+.storymap .slide-sources {
+  margin: 26px 0 6px;
+  padding: 14px 16px 12px;
+  background: var(--cream);
+  border-top: 1px solid var(--mustard);
+  box-shadow: inset 0 3px 0 var(--cream), inset 0 4px 0 var(--mustard);
+  border-radius: 0 0 6px 6px;
+}
+.storymap .slide-sources-label {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+.storymap .slide-sources ul.slide-sources-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.storymap .slide-sources-list li {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.storymap .slide-sources-list li::before {
+  content: '\25C6'; /* ◆, as in the footer */
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-size: 8px;
+  color: var(--mustard);
+}
+.storymap .slide-sources-pub {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--plum-soft);
+}
+.storymap .slide-sources-list a {
+  color: var(--plum);
+  text-decoration: none;
+  border-bottom: 1px solid var(--pink-deep);
+  overflow-wrap: anywhere;
+  transition: background .2s var(--ease), border-color .2s var(--ease);
+}
+.storymap .slide-sources-list a:hover {
+  background: var(--pink);
+  border-bottom-color: var(--plum);
+}
+.storymap .slide-sources-ext { font-size: 11px; color: var(--mustard); }
+.storymap .slide-sources-note { font-style: italic; color: var(--ink); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .storymap .vco-caption {
   font-family: var(--font-body) !important;
   font-style: italic;

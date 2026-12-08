@@ -270,3 +270,52 @@ original StoryMap too.
 **Files changed:** `js/app.js`, `AI_USAGE_LOG.md`
 
 **Content check:** No changes to my StoryMap writing.
+
+---
+
+## Session 2 — 2026-12-07: Finding sources
+
+**Tool / model:** Claude Code (Claude Opus 5.5)
+
+**My request:**
+> Please find sources that back the information presented in my storymaps project and let me
+> review them
+
+**What the AI did:**
+- Searched the web for sources backing each of the 13 slides and listed them for me in the chat,
+  flagging where a source only partly matched my wording.
+- No source was found for the Explorers Club claim on the *Life Aquatic* slide. I can verify this
+  claim myself through a conversation I had with staff at the Wes Anderson exhibition in Paris.
+
+**Files changed:** none
+
+**Content check:** No changes to my StoryMap writing.
+
+---
+
+## Session 2 (continued) — 2026-12-07: Sources on each slide
+
+**My request:**
+> I can verify number 5 through a conversation I had with someone at the Wes Anderson museum
+> exhibit in Paris, France. Could you please add a source per page that allows and make sure it
+> navigates well and fits with the established theme?
+
+**What the AI did:**
+- Added `data/sources.json`, a list of one source per slide (two on the *Darjeeling Limited* and
+  *Fantastic Mr. Fox* slides), in slide order. Slide 5 cites my conversation at the Paris
+  exhibition as a personal communication.
+- Checked that every linked page loads. Biography.com and National Geographic replaced first
+  choices (Britannica, NPR) that block automated checks. The D Magazine link also blocks
+  automated checks and was kept because it is the only source found for the Brookhaven scene.
+- Updated `js/app.js` so each slide shows a "Source" note below its text in the site's style
+  (cream card, mustard double rule, Futura-style label). Links open in a new tab so the reader
+  keeps their place in the story, and screen readers announce this.
+- The sources are added only in the browser, separate from my writing; the KnightLab StoryMap
+  and `data/published.json` are unchanged. If `data/sources.json` can't load, the story still
+  appears without the notes.
+
+**Files changed:** `data/sources.json` (new), `js/app.js`, `css/style.css`, `README.md`,
+`AI_USAGE_LOG.md`
+
+**Content check:** No changes to my StoryMap writing. The source notes are an addition I asked
+for, shown beneath my text and kept in their own file.

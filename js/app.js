@@ -9,12 +9,15 @@
  * This script only adds navigation: a table of contents, previous/next
  * buttons, a slide counter, a progress bar, keyboard shortcuts and
  * shareable links to individual slides (e.g. index.html#slide-4).
+ * It also shows each slide's sources (from data/sources.json) beneath the
+ * slide's text, kept visually separate from the StoryMap's own wording.
  */
 (function () {
   'use strict';
 
   var LIVE_URL = 'https://uploads.knightlab.com/storymapjs/0a9a05b0f3202d24d2d8ab63022cae0a/wes-anderson-influences/published.json';
   var LOCAL_URL = 'data/published.json';
+  var SOURCES_URL = 'data/sources.json';
   var SCRIPT_PATH = 'https://cdn.knightlab.com/libs/storymapjs/latest/js';
   var MOBILE_QUERY = window.matchMedia('(max-width: 860px)');
 
@@ -70,6 +73,59 @@
       console.warn('Using saved copy of the StoryMap:', err.message);
       return fetchJSON(LOCAL_URL);
     });
+  }
+
+  // Sources are kept separately from the story, in data/sources.json, so the
+  // StoryMap's own wording is untouched. If the file can't be loaded, the
+  // story still appears, just without the source notes.
+  function loadSources() {
+    return fetch(SOURCES_URL, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) { throw new Error(SOURCES_URL + ' returned ' + r.status); }
+      return r.json();
+    }).then(function (d) {
+      return (d && Array.isArray(d.slides)) ? d.slides : [];
+    }).catch(function (err) {
+      console.warn('Slide sources not shown:', err.message);
+      return [];
+    });
+  }
+
+  /* ---------- slide sources ---------- */
+
+  function escapeHTML(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function sourcesHTML(list) {
+    var items = list.map(function (s) {
+      // Published works get their title in quotation marks and a link;
+      // a source with no link (such as a conversation) is described plainly.
+      var cite = s.url
+        ? '<a href="' + escapeHTML(s.url) + '" target="_blank" rel="noopener">' +
+          '“' + escapeHTML(s.title) + '”' +
+          '<span class="slide-sources-ext" aria-hidden="true"> &#8599;</span>' +
+          '<span class="visually-hidden"> (opens in a new tab)</span></a>'
+        : '<span class="slide-sources-note">' + escapeHTML(s.title) + '</span>';
+      return '<li><span class="slide-sources-pub">' + escapeHTML(s.publisher) + '</span> ' + cite +
+        (s.date ? '<span class="slide-sources-date">, ' + escapeHTML(s.date) + '</span>' : '') + '</li>';
+    }).join('');
+    return '<aside class="slide-sources" aria-label="Sources for this slide">' +
+      '<div class="slide-sources-label">' + (list.length > 1 ? 'Sources' : 'Source') + '</div>' +
+      '<ul class="slide-sources-list">' + items + '</ul></aside>';
+  }
+
+  // Add each slide's sources after its text, in slide order. Only the
+  // in-browser copy is changed; the KnightLab StoryMap is not.
+  function attachSources(data, sources) {
+    data.storymap.slides.forEach(function (slide, i) {
+      var entry = sources[i];
+      if (!entry || !Array.isArray(entry.sources) || !entry.sources.length) { return; }
+      slide.text = slide.text || {};
+      slide.text.text = (slide.text.text || '') + sourcesHTML(entry.sources);
+    });
+    return data;
   }
 
   /* ---------- table of contents ---------- */
@@ -259,7 +315,9 @@
   bindControls();
   setContentsOpen(!MOBILE_QUERY.matches);
 
-  loadData().then(build).catch(function (err) {
+  Promise.all([loadData(), loadSources()]).then(function (results) {
+    build(attachSources(results[0], results[1]));
+  }).catch(function (err) {
     console.error(err);
     el.storymap.innerHTML = '<p class="loading">Sorry, the story could not be loaded. ' +
       '<a href="https://uploads.knightlab.com/storymapjs/0a9a05b0f3202d24d2d8ab63022cae0a/wes-anderson-influences/index.html">Open the original StoryMap</a>.</p>';
